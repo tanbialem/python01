@@ -27,6 +27,7 @@ def simulate(plant: Plant, days: int) -> None:
     for i in range(days):
         print(f"=== Day {i + 1} ===")
         plant.grow()
+        plant.age()
         plant.show()
     print("Growth this week: ", end="")
     print(f"{((plant.height * 10) - (plant_copy.height * 10))/10}cm")

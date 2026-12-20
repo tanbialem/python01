@@ -15,6 +15,8 @@ class Plant ():
 
     def grow(self) -> None:
         self.height = ((self.height * 10) + (self.growness * 10))/10
+
+    def age(self) -> None:
         self.age += 1
 
 
