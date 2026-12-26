@@ -19,10 +19,10 @@ class Plant ():
         self._growness = growness
 
     def show(self) -> None:
-        print(f"{self._name}: {self._height}cm, {self._age} days old")
+        print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
 
     def grow(self) -> None:
-        self._height = ((self._height * 10) + (self._growness * 10))/10
+        self._height = ((self._height) + (self._growness))
 
     def age(self) -> None:
         self._age += 1
