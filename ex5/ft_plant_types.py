@@ -2,8 +2,7 @@ class Plant ():
     def __init__(self,
                  name: str,
                  height: float,
-                 age: int,
-                 growness: float = 0.8
+                 age: int
                  ) -> None:
         self._name = name
         if height < 0:
@@ -16,16 +15,15 @@ class Plant ():
             self._age = 10
         else:
             self._age = age
-        self._growness = growness
 
     def show(self) -> None:
         print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
 
-    def grow(self) -> None:
-        self._height = ((self._height) + (self._growness))
+    def grow(self, growness: float = 1) -> None:
+        self._height += growness
 
-    def age(self) -> None:
-        self._age += 1
+    def age(self, days: int = 1) -> None:
+        self._age += days
 
     def set_height(self,
                    new_height: float
@@ -63,9 +61,8 @@ class Flower(Plant):
                  height: float,
                  age: int,
                  color: str,
-                 bloomed: bool = False,
-                 growness: float = 0.8) -> None:
-        super().__init__(name, height, age, growness)
+                 bloomed: bool = False) -> None:
+        super().__init__(name, height, age)
         self.color = color
         self.bloomed = bloomed
 
@@ -87,9 +84,8 @@ class Tree(Plant):
                  name: str,
                  height: float,
                  age: int,
-                 trunk_diameter: float,
-                 growness: float = 0.8) -> None:
-        super().__init__(name, height, age, growness)
+                 trunk_diameter: float) -> None:
+        super().__init__(name, height, age)
         self.trunk_diameter = trunk_diameter
 
     def show(self) -> None:
@@ -108,9 +104,8 @@ class Vegetable(Plant):
                  height: float,
                  age: int,
                  harvest_season: str,
-                 nutritional_value: int,
-                 growness: float = 0.8) -> None:
-        super().__init__(name, height, age, growness)
+                 nutritional_value: int) -> None:
+        super().__init__(name, height, age)
         self.harvest_season = harvest_season
         self.nutritional_value = nutritional_value
 

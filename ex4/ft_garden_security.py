@@ -2,8 +2,7 @@ class Plant ():
     def __init__(self,
                  name: str,
                  height: float,
-                 age: int,
-                 growness: float = 0.8
+                 age: int
                  ) -> None:
         self._name = name
         if height < 0:
@@ -16,16 +15,15 @@ class Plant ():
             self._age = 10
         else:
             self._age = age
-        self._growness = growness
 
     def show(self) -> None:
         print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
 
-    def grow(self) -> None:
-        self._height = ((self._height) + (self._growness))
+    def grow(self, growness: float = 1) -> None:
+        self._height += growness
 
-    def age(self) -> None:
-        self._age += 1
+    def age(self, days: int = 1) -> None:
+        self._age += days
 
     def set_height(self,
                    new_height: float
