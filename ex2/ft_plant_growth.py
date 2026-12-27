@@ -9,7 +9,8 @@ class Plant ():
         self.growth_stage = growth_stage
 
     def show(self) -> None:
-        print(f"{self.name}: {self.height:.1f}cm, {self.growth_stage} days old")
+        print(f"{self.name}: {self.height:.1f}cm, {self.growth_stage} ",
+              "days old")
 
     def grow(self, growness: float = 1) -> None:
         self.height += growness
