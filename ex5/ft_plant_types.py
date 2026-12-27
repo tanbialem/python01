@@ -114,19 +114,19 @@ class Vegetable(Plant):
         print(f" Harvest season: {self.harvest_season}")
         print(f" Nutritional value: {self.nutritional_value/2}")
 
-    def grow(self) -> None:
-        super().grow()
+    def grow(self, growness: float = 1) -> None:
+        super().grow(growness)
         self.nutritional_value += 1
 
-    def age(self) -> None:
-        super().age()
+    def age(self, days: int = 1) -> None:
+        super().age(days)
         self.nutritional_value += 1
 
 
 if __name__ == "__main__":
     p1 = Flower("Rose", 15.0, 10, "Red")
     p2 = Tree("Oak", 200.0, 365, 5.0)
-    p3 = Vegetable("Tomato", 50.0, 10, "April", 0)
+    p3 = Vegetable("Tomato", 5.0, 10, "April", 0)
     print("=== Garden Plant Types ===",
           "\n=== Flower")
     p1.show()
@@ -141,6 +141,6 @@ if __name__ == "__main__":
     p3.show()
     print("[asking the tomato to grow and age for 20 days]")
     for i in range(20):
-        p3.grow()
-        p3.age()
+        p3.grow(2.1)
+        p3.age(1)
     p3.show()
