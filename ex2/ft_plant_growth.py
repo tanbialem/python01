@@ -9,7 +9,7 @@ class Plant ():
         self.growth_stage = growth_stage
 
     def show(self) -> None:
-        print(f"{self.name}: {self.height}cm, {self.growth_stage} days old")
+        print(f"{self.name}: {self.height:.1f}cm, {self.growth_stage} days old")
 
     def grow(self, growness: float = 1) -> None:
         self.height += growness
@@ -29,8 +29,8 @@ def simulate(plant: Plant, days: int) -> None:
         plant.age(1)
         plant.show()
     print("Growth this week: ", end="")
-    print(f"{((plant.height * 10) - (plant_copy.height * 10))/10}cm")
+    print(f"{(plant.height - plant_copy.height):.1f}cm")
 
 
 if __name__ == "__main__":
-    simulate(Plant("Rose", 25.0, 30, 0.8), 7)
+    simulate(Plant("Rose", 25.0, 30), 7)
